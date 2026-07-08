@@ -19,6 +19,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  min-width: 0;
+}
+
 body {
   margin: 0;
   background: var(--black);
@@ -37,11 +42,24 @@ a {
   text-decoration: none;
 }
 
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
 button,
 input,
 select,
 textarea {
   font: inherit;
+  max-width: 100%;
 }
 
 .sr-only {
@@ -66,8 +84,10 @@ textarea {
 
 .navbar,
 .section-inner {
-  width: min(1120px, calc(100% - 32px));
+  width: 100%;
+  max-width: 1152px;
   margin: 0 auto;
+  padding-inline: 16px;
 }
 
 .navbar {
@@ -82,6 +102,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .brand strong {
@@ -90,12 +111,14 @@ textarea {
   font-family: var(--heading);
   font-size: 1.18rem;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .brand small {
   display: block;
   color: var(--muted);
   font-size: 0.78rem;
+  overflow-wrap: anywhere;
 }
 
 .logo-frame {
@@ -124,11 +147,13 @@ textarea {
 
 .nav-menu {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+  min-width: 0;
 }
 
 .nav-menu a {
@@ -190,11 +215,12 @@ textarea {
 }
 
 .hero-content {
-  width: min(980px, calc(100% - 32px));
+  width: 100%;
+  max-width: 1012px;
   margin: 0 auto;
+  padding: 76px 16px 92px;
   position: relative;
   z-index: 1;
-  padding: 76px 0 92px;
 }
 
 .hero-logo {
@@ -227,6 +253,7 @@ h3 {
   font-family: var(--heading);
   line-height: 1.04;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -263,6 +290,18 @@ h3 {
 
 .event-meta li,
 .countdown > div,
+.two-column > *,
+.registration-layout > *,
+.form-grid > *,
+.speaker-card,
+.registration-form,
+.table-wrap,
+.footer-inner > * {
+  min-width: 0;
+}
+
+.event-meta li,
+.countdown > div,
 .speaker-card,
 .registration-form,
 .table-wrap {
@@ -294,6 +333,7 @@ h3 {
   grid-template-columns: repeat(4, minmax(70px, 112px));
   gap: 10px;
   margin-bottom: 30px;
+  max-width: 100%;
 }
 
 .countdown > div {
@@ -325,6 +365,8 @@ h3 {
   align-items: center;
   justify-content: center;
   padding: 0 24px;
+  max-width: 100%;
+  text-align: center;
   border: 1px solid rgba(255, 244, 214, 0.38);
   background: linear-gradient(135deg, var(--gold), #fff0a6 52%, #b98d1a);
   color: #111;
@@ -376,12 +418,15 @@ h3 {
 }
 
 .table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
-  width: 100%;
-  min-width: 620px;
+  width: max(100%, 620px);
+  min-width: 0;
   border-collapse: collapse;
 }
 
@@ -433,6 +478,7 @@ tbody tr:hover {
   gap: 20px;
   align-items: start;
   padding: clamp(22px, 4vw, 34px);
+  overflow-wrap: anywhere;
   transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
 }
 
@@ -476,6 +522,7 @@ tbody tr:hover {
 
 .registration-form {
   padding: clamp(22px, 4vw, 34px);
+  max-width: 100%;
 }
 
 .form-grid {
@@ -539,6 +586,7 @@ option {
 
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
@@ -573,6 +621,7 @@ option {
   .nav-menu {
     position: absolute;
     inset: 68px 16px auto 16px;
+    max-width: calc(100% - 32px);
     display: none;
     padding: 10px;
     border: 1px solid var(--line);
@@ -596,7 +645,8 @@ option {
   }
 
   .hero-content {
-    padding: 52px 0 72px;
+    padding-top: 52px;
+    padding-bottom: 72px;
   }
 
   .event-meta,
@@ -610,6 +660,10 @@ option {
 
   .countdown {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .countdown strong {
+    font-size: clamp(1.85rem, 12vw, 2.4rem);
   }
 
   .speaker-card {
