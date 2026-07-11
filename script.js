@@ -36,21 +36,6 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-const navToggle = document.querySelector(".nav-toggle");
-const navMenu = document.getElementById("nav-menu");
-
-navToggle.addEventListener("click", () => {
-  const isOpen = navMenu.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-navMenu.addEventListener("click", (event) => {
-  if (event.target instanceof HTMLAnchorElement) {
-    navMenu.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-});
-
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {

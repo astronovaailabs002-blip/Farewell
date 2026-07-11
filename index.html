@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#0B0B0B" />
     <title>Farewell 2027 | Ursuline Inter College, Ranchi</title>
-    <link rel="preload" href="assets/farewell-hero.png" as="image" />
+    <link rel="preload" href="assets/farewell-hero.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -17,7 +17,16 @@
       <nav class="navbar" aria-label="Primary navigation">
         <a class="brand" href="#top" aria-label="Farewell 2027 home">
           <span class="logo-frame">
-            <img src="assets/uic-logo.png" alt="Ursuline Inter College logo" width="96" height="96" />
+            <picture>
+              <source srcset="assets/uic-logo.webp" type="image/webp" />
+              <img
+                src="assets/uic-logo-small.png"
+                alt="Ursuline Inter College logo"
+                width="96"
+                height="96"
+                decoding="async"
+              />
+            </picture>
           </span>
           <span>
             <strong>Farewell 2027</strong>
@@ -25,18 +34,24 @@
           </span>
         </a>
 
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-          <span class="sr-only">Open menu</span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <ul class="nav-menu" id="nav-menu">
+        <ul class="nav-menu" id="nav-menu" tabindex="-1">
           <li><a href="#schedule">Schedule</a></li>
           <li><a href="#speakers">Guests</a></li>
           <li><a href="#registration">Register</a></li>
         </ul>
+
+        <a class="nav-toggle nav-open" href="#nav-menu" aria-controls="nav-menu">
+          <span class="sr-only">Open menu</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </a>
+
+        <a class="nav-toggle nav-close" href="#top" aria-controls="nav-menu">
+          <span class="sr-only">Close menu</span>
+          <span></span>
+          <span></span>
+        </a>
       </nav>
     </header>
 
@@ -45,7 +60,17 @@
         <div class="hero-overlay"></div>
         <div class="hero-content reveal">
           <div class="hero-logo logo-frame">
-            <img src="assets/uic-logo.png" alt="Ursuline Inter College logo" width="160" height="160" />
+            <picture>
+              <source srcset="assets/uic-logo.webp" type="image/webp" />
+              <img
+                src="assets/uic-logo-small.png"
+                alt="Ursuline Inter College logo"
+                width="160"
+                height="160"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
           <p class="kicker">Ursuline Inter College, Ranchi</p>
           <h1 id="hero-title">Until We Meet Again</h1>
@@ -233,7 +258,17 @@
       <div class="section-inner footer-inner">
         <a class="brand" href="#top" aria-label="Back to top">
           <span class="logo-frame">
-            <img src="assets/uic-logo.png" alt="Ursuline Inter College logo" width="96" height="96" />
+            <picture>
+              <source srcset="assets/uic-logo.webp" type="image/webp" />
+              <img
+                src="assets/uic-logo-small.png"
+                alt="Ursuline Inter College logo"
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </span>
           <span>
             <strong>Farewell 2027</strong>

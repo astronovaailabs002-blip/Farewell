@@ -6,7 +6,7 @@
   --muted: rgba(255, 244, 214, 0.74);
   --line: rgba(212, 175, 55, 0.24);
   --panel: rgba(255, 255, 255, 0.065);
-  --shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+  --shadow: 0 16px 44px rgba(0, 0, 0, 0.36);
   --heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -79,7 +79,7 @@ textarea {
   z-index: 20;
   background: rgba(11, 11, 11, 0.84);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px);
 }
 
 .navbar,
@@ -137,17 +137,21 @@ textarea {
   overflow: hidden;
 }
 
+.logo-frame picture,
 .logo-frame img {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.logo-frame img {
   object-fit: cover;
   border-radius: 50%;
 }
 
 .nav-menu {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
   margin: 0;
@@ -172,6 +176,10 @@ textarea {
   outline: 0;
 }
 
+.nav-menu:focus {
+  outline: 0;
+}
+
 .nav-toggle {
   width: 44px;
   aspect-ratio: 1;
@@ -184,6 +192,14 @@ textarea {
   background: transparent;
   color: var(--cream);
   cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  border-color: rgba(212, 175, 55, 0.72);
+  background: rgba(212, 175, 55, 0.1);
+  outline: 0;
 }
 
 .nav-toggle span:not(.sr-only) {
@@ -191,6 +207,15 @@ textarea {
   height: 2px;
   background: currentColor;
   display: block;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.nav-close span:nth-of-type(2) {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.nav-close span:nth-of-type(3) {
+  transform: translateY(-3px) rotate(-45deg);
 }
 
 .hero {
@@ -202,7 +227,11 @@ textarea {
   background:
     linear-gradient(90deg, rgba(11, 11, 11, 0.96) 0%, rgba(11, 11, 11, 0.74) 44%, rgba(11, 11, 11, 0.18) 100%),
     linear-gradient(0deg, rgba(11, 11, 11, 1) 0%, rgba(11, 11, 11, 0) 28%),
-    url("assets/farewell-hero.png") center / cover no-repeat;
+    image-set(
+        url("assets/farewell-hero.webp") type("image/webp"),
+        url("assets/farewell-hero.jpg") type("image/jpeg")
+      )
+      center / cover no-repeat;
 }
 
 .hero-overlay {
@@ -308,7 +337,7 @@ h3 {
   border: 1px solid var(--line);
   background: var(--panel);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
 }
 
 .event-meta li {
@@ -371,14 +400,14 @@ h3 {
   background: linear-gradient(135deg, var(--gold), #fff0a6 52%, #b98d1a);
   color: #111;
   font-weight: 800;
-  box-shadow: 0 16px 32px rgba(212, 175, 55, 0.18);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 12px 24px rgba(212, 175, 55, 0.16);
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 22px 44px rgba(212, 175, 55, 0.25);
+  box-shadow: 0 16px 34px rgba(212, 175, 55, 0.22);
   outline: 0;
 }
 
@@ -600,8 +629,8 @@ option {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 700ms ease, transform 700ms ease;
+  transform: translateY(18px);
+  transition: opacity 520ms ease, transform 520ms ease;
 }
 
 .reveal.is-visible {
@@ -609,12 +638,36 @@ option {
   transform: translateY(0);
 }
 
+@media (min-width: 761px) and (max-width: 1024px) {
+  .navbar {
+    gap: 12px;
+  }
+
+  .nav-menu {
+    gap: 4px;
+  }
+
+  .nav-menu a {
+    padding-inline: 10px;
+  }
+}
+
 @media (max-width: 760px) {
   .navbar {
     min-height: 68px;
+    gap: 12px;
   }
 
   .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-close,
+  .nav-menu:target ~ .nav-open {
+    display: none;
+  }
+
+  .nav-menu:target ~ .nav-close {
     display: inline-flex;
   }
 
@@ -622,26 +675,85 @@ option {
     position: absolute;
     inset: 68px 16px auto 16px;
     max-width: calc(100% - 32px);
-    display: none;
+    display: grid;
+    gap: 6px;
     padding: 10px;
     border: 1px solid var(--line);
     background: rgba(11, 11, 11, 0.96);
     box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top right;
+    visibility: hidden;
+    transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
   }
 
-  .nav-menu.is-open {
-    display: grid;
+  .nav-menu:target {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    visibility: visible;
   }
 
   .nav-menu a {
     width: 100%;
+    justify-content: flex-start;
+  }
+
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  }
+
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  td + td {
+    margin-top: 4px;
+  }
+
+  td:first-child {
+    white-space: normal;
   }
 
   .hero {
     min-height: calc(100svh - 68px);
     background:
       linear-gradient(180deg, rgba(11, 11, 11, 0.84) 0%, rgba(11, 11, 11, 0.58) 44%, rgba(11, 11, 11, 0.96) 100%),
-      url("assets/farewell-hero.png") center / cover no-repeat;
+      image-set(
+          url("assets/farewell-hero.webp") type("image/webp"),
+          url("assets/farewell-hero.jpg") type("image/jpeg")
+        )
+        center / cover no-repeat;
   }
 
   .hero-content {
